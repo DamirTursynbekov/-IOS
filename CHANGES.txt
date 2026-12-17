@@ -1,0 +1,104 @@
+A = добавлен, M = изменён, D = удалён.
+D	CHANGED_FILES.txt
+D	CHECK_REPORT_RU.md
+M	DEFENSE_RU.md
+M	README.md
+A	RUBRIC_RU.md
+D	START_HERE_RU.md
+A	TESTING_RU.md
+M	android/app/src/main/AndroidManifest.xml
+A	android/app/src/main/res/drawable-hdpi/android12splash.png
+A	android/app/src/main/res/drawable-hdpi/splash.png
+A	android/app/src/main/res/drawable-mdpi/android12splash.png
+A	android/app/src/main/res/drawable-mdpi/splash.png
+A	android/app/src/main/res/drawable-night-hdpi/android12splash.png
+A	android/app/src/main/res/drawable-night-mdpi/android12splash.png
+A	android/app/src/main/res/drawable-night-xhdpi/android12splash.png
+A	android/app/src/main/res/drawable-night-xxhdpi/android12splash.png
+A	android/app/src/main/res/drawable-night-xxxhdpi/android12splash.png
+A	android/app/src/main/res/drawable-v21/background.png
+M	android/app/src/main/res/drawable-v21/launch_background.xml
+A	android/app/src/main/res/drawable-xhdpi/android12splash.png
+A	android/app/src/main/res/drawable-xhdpi/splash.png
+A	android/app/src/main/res/drawable-xxhdpi/android12splash.png
+A	android/app/src/main/res/drawable-xxhdpi/splash.png
+A	android/app/src/main/res/drawable-xxxhdpi/android12splash.png
+A	android/app/src/main/res/drawable-xxxhdpi/splash.png
+A	android/app/src/main/res/drawable/background.png
+M	android/app/src/main/res/drawable/launch_background.xml
+M	android/app/src/main/res/mipmap-hdpi/ic_launcher.png
+M	android/app/src/main/res/mipmap-mdpi/ic_launcher.png
+M	android/app/src/main/res/mipmap-xhdpi/ic_launcher.png
+M	android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
+M	android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+A	android/app/src/main/res/values-night-v31/styles.xml
+M	android/app/src/main/res/values-night/styles.xml
+A	android/app/src/main/res/values-v31/styles.xml
+M	android/app/src/main/res/values/styles.xml
+A	android/gradle/wrapper/gradle-wrapper.jar
+A	android/gradlew
+A	android/gradlew.bat
+A	assets/brand/icon.png
+A	assets/brand/splash.png
+A	flutter_launcher_icons.yaml
+A	flutter_native_splash.yaml
+M	ios/Runner.xcodeproj/project.pbxproj
+M	ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json
+M	ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png
+M	ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@1x.png
+M	ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@2x.png
+M	ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@3x.png
+M	ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@1x.png
+M	ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@2x.png
+M	ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@3x.png
+M	ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@1x.png
+M	ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@2x.png
+M	ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@3x.png
+A	ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-50x50@1x.png
+A	ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-50x50@2x.png
+A	ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-57x57@1x.png
+A	ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-57x57@2x.png
+M	ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@2x.png
+M	ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@3x.png
+A	ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-72x72@1x.png
+A	ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-72x72@2x.png
+M	ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@1x.png
+M	ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@2x.png
+M	ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-83.5x83.5@2x.png
+A	ios/Runner/Assets.xcassets/LaunchBackground.imageset/Contents.json
+A	ios/Runner/Assets.xcassets/LaunchBackground.imageset/background.png
+M	ios/Runner/Assets.xcassets/LaunchImage.imageset/Contents.json
+M	ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage.png
+M	ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@2x.png
+M	ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@3x.png
+M	ios/Runner/Base.lproj/LaunchScreen.storyboard
+M	ios/Runner/Info.plist
+M	lib/main.dart
+M	lib/models/product.dart
+M	lib/providers/auth_provider.dart
+M	lib/providers/vault_provider.dart
+M	lib/screens/account_screen.dart
+M	lib/screens/detail_screen.dart
+A	lib/screens/product_link_screen.dart
+M	lib/screens/store_screen.dart
+M	lib/services/product_cache.dart
+M	lib/services/product_service.dart
+M	lib/widgets/product_card.dart
+M	pubspec.lock
+M	test/catalog_tabs_test.dart
+M	test/lab10_test.dart
+M	test/lab12_test.dart
+A	test/session_catalog_test.dart
+
+Новые коммиты
+2be0baa Document the grading evidence, launch steps and three-minute code defense
+6fe2cf8 Create accounts through registration and remove the built-in shared login
+8274b27 Ship reproducible Gradle entry points and the final regression suite
+d784c72 Generate custom launcher and native splash assets for both platforms
+da0ded2 Open product links from the native URL handlers and recover offline items
+cdb1563 Restore saved theme at startup and enable guest browsing
+e6ed130 Debounce discovery search and style the SneakShop collections
+954aaf0 Persist and synchronize account-scoped bookmarks
+83b042b Display distinct network photos and local product zoom
+907ed4c Load athletic footwear from DummyJSON and preserve typed gallery data
+b6858e4 Import submitted LAB12 and LAB13 version with original product photographs

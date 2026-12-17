@@ -1,0 +1,27 @@
+.dart_tool/
+build/
+.flutter-plugins-dependencies
+.idea/
+*.iml
+android/local.properties
+
+# Local machine files, build products and secrets
+.flutter-plugins
+.pub/
+.packages
+android/.gradle/
+android/.kotlin/
+ios/Flutter/ephemeral/
+ios/Flutter/Generated.xcconfig
+ios/Flutter/flutter_export_environment.sh
+.vscode/
+*.log
+*.apk
+*.aab
+*.jks
+*.keystore
+.env
+.env.*
+key.properties
+history.bundle
+.DS_Store

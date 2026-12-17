@@ -1,14 +1,17 @@
+// Retain the course's Material API across Flutter SDK versions.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../models/product.dart';
-import '../providers/cart_provider.dart';
+import '../bloc/cart_bloc.dart';
+import 'product_image.dart';
 
 class ProductTile extends StatelessWidget {
   final Product product;
   final bool isSaved;
   final VoidCallback onTap;
   final VoidCallback onFavorite;
-
   const ProductTile({
     super.key,
     required this.product,
@@ -19,48 +22,83 @@ class ProductTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cart = context.watch<CartProvider>();
+    final cart = context.watch<CartBloc>().state;
     final inCart = cart.isInCart(product.id);
-
-    return ListTile(
+    return InkWell(
       onTap: onTap,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      leading: CircleAvatar(
-        radius: 28,
-        backgroundColor: const Color(0xFFE0EDBD),
-        child: Icon(
-          Icons.directions_run,
-          color: Theme.of(context).colorScheme.primary,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Hero(
+              tag: product.heroTag,
+              child: SizedBox(
+                width: 76,
+                height: 96,
+                child: ProductImage(
+                  url: product.imageUrl,
+                  title: product.title,
+                ),
+              ),
+            ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    product.title,
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    product.category,
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    product.reviewCount == 0
+                        ? 'No ratings yet'
+                        : '★ ${product.rating.toStringAsFixed(1)} · ${product.reviewCount} reviews',
+                  ),
+                  Wrap(
+                    spacing: 4,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Text(
+                        money(product.price),
+                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      TextButton.icon(
+                        label: Text(inCart ? 'In Cart' : 'Add to Cart'),
+                        onPressed: () => context.read<CartBloc>().add(
+                          inCart
+                              ? RemoveProductEvent(product.id)
+                              : AddProductEvent(product),
+                        ),
+                        icon: Icon(
+                          inCart ? Icons.shopping_bag : Icons.add_shopping_cart,
+                        ),
+                      ),
+                      IconButton(
+                        tooltip: isSaved ? 'Remove bookmark' : 'Save bookmark',
+                        onPressed: onFavorite,
+                        icon: Icon(
+                          isSaved ? Icons.bookmark : Icons.bookmark_border,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
-      ),
-      title: Text(
-        product.name,
-        style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-      ),
-      subtitle: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text('\${product.category.toUpperCase()} • ⭐ \${product.rating}'),
-          const SizedBox(height: 4),
-          Text(
-            money(product.price),
-            style: const TextStyle(fontWeight: FontWeight.w700, color: Colors.black87),
-          ),
-        ],
-      ),
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          IconButton(
-            icon: Icon(inCart ? Icons.shopping_bag : Icons.shopping_bag_outlined),
-            color: inCart ? const Color(0xFF476A36) : Colors.grey,
-            onPressed: () => cart.toggleCart(product),
-          ),
-          IconButton(
-            icon: Icon(isSaved ? Icons.bookmark : Icons.bookmark_border),
-            onPressed: onFavorite,
-          ),
-        ],
       ),
     );
   }

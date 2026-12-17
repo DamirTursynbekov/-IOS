@@ -1,14 +1,17 @@
+// Retain the course's Material API across Flutter SDK versions.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../models/product.dart';
-import '../providers/cart_provider.dart';
+import '../bloc/cart_bloc.dart';
+import 'product_image.dart';
 
 class ProductCard extends StatelessWidget {
   final Product product;
   final bool saved;
   final VoidCallback onOpen;
   final VoidCallback onFavorite;
-
   const ProductCard({
     super.key,
     required this.product,
@@ -19,15 +22,13 @@ class ProductCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cart = context.watch<CartProvider>();
+    final cart = context.watch<CartBloc>().state;
     final inCart = cart.isInCart(product.id);
-
     return Card(
       margin: EdgeInsets.zero,
       elevation: 0,
-      color: Colors.white,
+      color: Theme.of(context).colorScheme.surfaceContainerLow,
       clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       child: InkWell(
         onTap: onOpen,
         child: Padding(
@@ -37,63 +38,67 @@ class ProductCard extends StatelessWidget {
             children: [
               Expanded(
                 child: Stack(
+                  fit: StackFit.expand,
                   children: [
-                    Container(
-                      width: double.infinity,
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFF0F0F0),
-                        borderRadius: BorderRadius.circular(16),
+                    Hero(
+                      tag: product.heroTag,
+                      child: ProductImage(
+                        url: product.imageUrl,
+                        title: product.title,
                       ),
-                      child: const Icon(Icons.directions_run, size: 50, color: Color(0xFF476A36)),
                     ),
                     Positioned(
-                      top: 4,
-                      right: 4,
+                      top: 0,
+                      right: 0,
                       child: IconButton.filledTonal(
-                        iconSize: 18,
-                        visualDensity: VisualDensity.compact,
+                        tooltip: saved ? 'Remove bookmark' : 'Save bookmark',
                         onPressed: onFavorite,
-                        icon: Icon(saved ? Icons.bookmark : Icons.bookmark_border),
+                        icon: Icon(
+                          saved ? Icons.bookmark : Icons.bookmark_border,
+                        ),
                       ),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 10),
               Text(
-                product.category.toUpperCase(),
-                style: const TextStyle(fontSize: 10, letterSpacing: 1.2, color: Colors.grey),
-              ),
-              Text(
-                product.name,
+                product.category,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
+                style: TextStyle(
+                  fontSize: 12,
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
+              ),
+              Text(
+                product.title,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 4),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(money(product.price), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
-                  Row(
-                    children: [
-                      const Icon(Icons.star_rounded, size: 16, color: Color(0xFFB77B08)),
-                      Text('\${product.rating}', style: const TextStyle(fontSize: 12)),
-                    ],
-                  ),
-                ],
+              Text(
+                product.reviewCount == 0
+                    ? 'No ratings yet'
+                    : '★ ${product.rating.toStringAsFixed(1)} (${product.reviewCount})',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
               ),
-              const SizedBox(height: 8),
+              Text(
+                money(product.price),
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 6),
               SizedBox(
                 width: double.infinity,
-                child: OutlinedButton.icon(
-                  style: OutlinedButton.styleFrom(
-                    padding: EdgeInsets.zero,
-                    visualDensity: VisualDensity.compact,
+                child: FilledButton.tonal(
+                  onPressed: () => context.read<CartBloc>().add(
+                    inCart
+                        ? RemoveProductEvent(product.id)
+                        : AddProductEvent(product),
                   ),
-                  onPressed: () => cart.toggleCart(product),
-                  icon: Icon(inCart ? Icons.check : Icons.add_shopping_cart, size: 16),
-                  label: Text(inCart ? 'In Cart' : 'Add', style: const TextStyle(fontSize: 12)),
+                  child: Text(inCart ? 'Remove from cart' : 'Add to Cart'),
                 ),
               ),
             ],
