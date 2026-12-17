@@ -60,7 +60,15 @@ See [testing notes](TESTING_RU.md) for the archived test report and [defense gui
 
 ## Screenshots
 
-Actual device screenshots are not included in the supplied source archive. Add real captures of the home screen, details, saved/cart/booking and dark theme to `docs/screenshots/`, then link them here. Do not use stock images as evidence of the running app.
+Real screenshots captured on a physical Android 14 device. All captures below show the running app in dark mode.
+
+| Explore and filters | Hotel details and gallery | Saved hotels |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/01-explore.jpg" width="230" alt="Explore and filters"> | <img src="docs/screenshots/02-hotel-details.jpg" width="230" alt="Hotel details and gallery"> | <img src="docs/screenshots/03-saved.jpg" width="230" alt="Saved hotels"> |
+
+| Demo booking history | Profile and dark theme |
+| :---: | :---: |
+| <img src="docs/screenshots/04-bookings.jpg" width="230" alt="Demo booking history"> | <img src="docs/screenshots/05-profile-dark.jpg" width="230" alt="Profile and dark theme"> |
 
 ## Course documentation
 
