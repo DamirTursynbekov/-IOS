@@ -61,7 +61,15 @@ See [testing notes](TESTING_RU.md) for the archived test report and [defense gui
 
 ## Screenshots
 
-Actual device screenshots are not included in the supplied source archive. Add real captures of the home screen, details, saved/cart/booking and dark theme to `docs/screenshots/`, then link them here. Do not use stock images as evidence of the running app.
+Real screenshots captured on a physical Android 14 device. The iOS build has not been verified on an iPhone. All captures below show the running app in dark mode.
+
+| Product catalog | Product details and gallery | Favorites |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/01-catalog.jpg" width="230" alt="Product catalog"> | <img src="docs/screenshots/02-product-details.jpg" width="230" alt="Product details and gallery"> | <img src="docs/screenshots/03-favorites.jpg" width="230" alt="Favorites"> |
+
+| Shopping cart | Notes, Secure Vault and dark theme |
+| :---: | :---: |
+| <img src="docs/screenshots/04-cart.jpg" width="230" alt="Shopping cart"> | <img src="docs/screenshots/05-settings-dark.jpg" width="230" alt="Notes, Secure Vault and dark theme"> |
 
 ## Course documentation
 
